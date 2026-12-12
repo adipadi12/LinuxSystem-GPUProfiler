@@ -1,0 +1,12 @@
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:  924798    1626    0    0    0     0          0         0   924798    1626    0    0    0     0       0          0
+enp6s0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ wlan0: 1520843294 1194929    0  204    0     0          0         0 42801346  364200    0    0    0     0       0          0
+docker0:       0       0    0    0    0     0          0         0        0       0    0   27    0     0       0          0
+br-ab5ed79c774c:       0       0    0    0    0     0          0         0        0       0    0   27    0     0       0          0
+br-2fd413fb5eee:    7401      59    0    0    0     0          0         0   140025     220    0    3    0     0       0          0
+vethc281fa1:     126       3    0    0    0     0          0         0    36230     212    0    0    0     0       0          0
+vethfca9e92:   47621      44    0    0    0     0          0         0   332388     260    0    0    0     0       0          0
+veth20ffba9:    4128      26    0    0    0     0          0         0    47459     227    0    0    0     0       0          0
+veth0dbefdd:  300292      79    0    0    0     0          0         0   182815     290    0    0    0     0       0          0

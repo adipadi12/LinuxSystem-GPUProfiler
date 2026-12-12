@@ -1,0 +1,54 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux / ${{ matrix.compiler }} / ${{ matrix.sanitizer }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: g++
+            sanitizer: none
+            build_type: Release
+            tui: 'ON'
+          - compiler: clang++
+            sanitizer: none
+            build_type: Release
+            tui: 'ON'
+          - compiler: clang++
+            sanitizer: address-undefined
+            build_type: Debug
+            tui: 'ON'
+          - compiler: clang++
+            sanitizer: thread
+            build_type: Debug
+            tui: 'OFF'
+    env:
+      CXX: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake g++ libgtest-dev ninja-build
+      - name: Configure TSan address space
+        if: matrix.sanitizer == 'thread'
+        run: sudo sysctl vm.mmap_rnd_bits=28
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DPULSE_TUI=${{ matrix.tui }}
+          -DPULSE_SANITIZER=${{ matrix.sanitizer }}
+      - name: Build
+        run: cmake --build build --parallel 4
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
